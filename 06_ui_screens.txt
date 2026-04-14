@@ -1,0 +1,310 @@
+UI SCREENS V1
+APP GESTION MENUS / CHOIX RÉSIDENTS / PRODUCTION CUISINE
+
+=========================================================
+1. ÉCRAN ACCUEIL SIMPLE
+=========================================================
+
+Titre:
+Bonjour
+
+Gros boutons:
+- Choisir le repas de demain
+- Voir les résidents sans réponse
+- Voir la production de demain
+- Voir les repas servis aujourd'hui
+
+Objectif:
+- Une personne non technique doit comprendre en 5 secondes
+
+=========================================================
+2. ÉCRAN CHOIX RÉSIDENT
+=========================================================
+
+Titre:
+Demain midi
+
+Carte Choix 1:
+- Nom du menu
+- Petite description
+- Photo optionnelle
+- Bouton: Choisir ce repas
+
+Carte Choix 2:
+- Nom du menu
+- Petite description
+- Photo optionnelle
+- Bouton: Choisir ce repas
+
+Bloc simple:
+Entrée ?
+- Oui
+- Non
+
+Dessert ?
+- Oui
+- Non
+
+Gros bouton final:
+- Confirmer mon choix
+
+En bas:
+- Retour
+- Aide
+
+Règles UI:
+- Très gros boutons
+- Très gros texte
+- Très peu de texte
+- Une seule action principale
+
+=========================================================
+3. ÉCRAN CONFIRMATION
+=========================================================
+
+Titre:
+Choix enregistré
+
+Texte:
+Merci. Votre repas de demain a été enregistré.
+
+Boutons:
+- Modifier mon choix
+- Terminer
+
+=========================================================
+4. ÉCRAN LISTE DES NON-RÉPONDANTS
+=========================================================
+
+Titre:
+Résidents sans réponse
+
+Chaque ligne:
+- Nom complet
+- Chambre
+- Heure limite proche ou dépassée
+- Statut: pas répondu
+
+Gros boutons par ligne:
+- Appeler
+- Visiter
+- Entrer un choix
+- Choix automatique
+
+Option:
+- Filtrer par étage
+- Filtrer par urgence
+
+Objectif:
+- Une préposée doit pouvoir traiter la liste très vite
+
+=========================================================
+5. ÉCRAN FICHE RÉSIDENT RAPIDE
+=========================================================
+
+Titre:
+Nom du résident
+
+Blocs:
+- Chambre
+- Téléphone
+- Contact autorisé
+- Texture
+- Régime
+- Allergies
+- Préférences
+- Dernier choix
+- Notes
+
+Boutons:
+- Appeler
+- Enregistrer un choix
+- Marquer à surveiller
+- Retour liste
+
+=========================================================
+6. ÉCRAN CHOIX ASSISTÉ PAR LE STAFF
+=========================================================
+
+Titre:
+Entrer le choix du résident
+
+Blocs:
+- Choix 1
+- Choix 2
+- Entrée oui/non
+- Dessert oui/non
+
+Boutons:
+- Enregistrer choix assisté
+- Annuler
+
+Petit champ:
+- Commentaire optionnel
+
+=========================================================
+7. ÉCRAN PRODUCTION DEMAIN
+=========================================================
+
+Titre:
+Production de demain
+
+Sections:
+- Taux de réponse
+- Marge appliquée
+- Nombre total de résidents
+- Nombre de non-répondants
+
+Bloc plats principaux:
+- Menu 1: total final
+- Menu 2: total final
+
+Bloc entrées:
+- total final
+
+Bloc desserts:
+- total final
+
+Bloc textures:
+- Régulier
+- Mou
+- Haché
+- Purée
+
+Boutons:
+- Voir ingrédients
+- Imprimer
+- Verrouiller la production
+
+Objectif:
+- La cuisine voit tout en un seul écran
+
+=========================================================
+8. ÉCRAN INGRÉDIENTS TOTAUX
+=========================================================
+
+Titre:
+Ingrédients à préparer
+
+Table simple:
+- Ingrédient
+- Quantité totale
+- Unité
+- Notes
+
+Boutons:
+- Imprimer
+- Exporter PDF
+- Retour
+
+=========================================================
+9. ÉCRAN REPAS SERVIS
+=========================================================
+
+Titre:
+Service du repas
+
+Chaque résident:
+- Nom
+- Chambre
+- Menu servi
+- Texture
+
+Actions rapides:
+- Tout mangé
+- Partiel
+- Presque tout
+- Refusé
+
+Objectif:
+- Saisie ultra rapide
+- 1 clic par statut
+
+=========================================================
+10. ÉCRAN ALERTES HUMAINES
+=========================================================
+
+Titre:
+À vérifier
+
+Cas possibles:
+- n'a pas répondu alors qu'il répond d'habitude
+- baisse d'appétit
+- refus répétés
+- comportement inhabituel
+
+Chaque ligne:
+- Nom
+- Chambre
+- Raison
+- Dernière action
+
+Boutons:
+- Appeler
+- Visiter
+- Informer soins
+- Fermer l'alerte
+
+=========================================================
+11. RÈGLES DESIGN
+=========================================================
+
+1. Pas de tableau compliqué sur l'écran principal
+2. Une action principale par écran
+3. Police grande
+4. Contraste fort
+5. Boutons très visibles
+6. Texte simple
+7. Pas de jargon technique
+8. Icônes claires
+9. Toujours montrer:
+   - où on est
+   - quoi faire
+   - le prochain bouton
+
+=========================================================
+12. PARCOURS UTILISATEUR IDÉAL
+=========================================================
+
+RÉSIDENT:
+Accueil
+-> Choix du repas
+-> Confirmation
+
+STAFF:
+Accueil
+-> Liste non-répondants
+-> Fiche résident
+-> Entrer choix assisté ou suivi
+
+CUISINE:
+Accueil
+-> Production demain
+-> Ingrédients
+-> Impression
+
+=========================================================
+13. BOUTONS PRINCIPAUX RECOMMANDÉS
+=========================================================
+
+- Choisir
+- Confirmer
+- Appeler
+- Visiter
+- Enregistrer
+- Voir production
+- Voir ingrédients
+- Imprimer
+- Retour
+
+=========================================================
+14. CE QU'IL FAUT ÉVITER
+=========================================================
+
+- Menus déroulants complexes
+- Trop de champs sur un seul écran
+- Petits boutons
+- Texte trop dense
+- Couleurs faibles
+- 5 niveaux de navigation
+- Interfaces style back-office froid

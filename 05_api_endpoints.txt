@@ -1,0 +1,401 @@
+API ENDPOINTS V1
+APP GESTION MENUS / CHOIX RÉSIDENTS / PRODUCTION CUISINE
+
+BASE URL
+/api
+
+=========================================================
+1. RÉSIDENTS
+=========================================================
+
+GET /residents
+Description:
+- Liste tous les résidents actifs
+
+GET /residents/:id
+Description:
+- Retourne le détail d'un résident
+
+POST /residents
+Description:
+- Crée un résident
+
+Body JSON exemple:
+{
+  "first_name": "Jeanne",
+  "last_name": "Tremblay",
+  "room_number": "204",
+  "phone": "514-555-0101",
+  "emergency_contact_name": "Luc Tremblay",
+  "emergency_contact_phone": "514-555-0199",
+  "emergency_contact_allowed": true,
+  "autonomy_level": "assiste",
+  "response_mode_default": "self",
+  "appetite_profile": "normal",
+  "notes": "Aime les plats simples"
+}
+
+PUT /residents/:id
+Description:
+- Met à jour un résident
+
+DELETE /residents/:id
+Description:
+- Désactive un résident (soft delete recommandé)
+
+=========================================================
+2. PROFIL ALIMENTAIRE
+=========================================================
+
+GET /residents/:id/diet-profile
+Description:
+- Retourne le profil alimentaire du résident
+
+POST /residents/:id/diet-profile
+Description:
+- Crée ou remplace le profil alimentaire
+
+Body JSON exemple:
+{
+  "texture_level": "mou",
+  "diet_type": "faible_sodium",
+  "allergies": "arachides",
+  "intolerances": "lactose",
+  "dislikes": "brocoli",
+  "likes": "poisson",
+  "needs_high_protein": true,
+  "needs_high_calorie": false,
+  "needs_low_sodium": true,
+  "needs_low_sugar": false
+}
+
+=========================================================
+3. RECETTES
+=========================================================
+
+GET /recipes
+Query params utiles:
+- category
+- texture_level
+- active
+- search
+
+Exemples:
+GET /recipes?category=plat_principal
+GET /recipes?texture_level=mou
+GET /recipes?search=poulet
+
+GET /recipes/:id
+Description:
+- Retourne une recette complète avec ingrédients
+
+POST /recipes
+Description:
+- Crée une recette
+
+PUT /recipes/:id
+Description:
+- Met à jour une recette
+
+POST /recipes/:id/ingredients
+Description:
+- Ajoute un ingrédient à une recette
+
+Body JSON exemple:
+{
+  "ingredient_name": "Poulet haché",
+  "quantity": 2.5,
+  "unit": "kg",
+  "optional": false
+}
+
+=========================================================
+4. PLAGES DE REPAS
+=========================================================
+
+GET /meal-slots
+Query params:
+- service_date
+- meal_type
+- status
+
+GET /meal-slots/:id
+Description:
+- Retourne le repas planifié avec les options
+
+POST /meal-slots
+Description:
+- Crée un repas planifié
+
+Body JSON exemple:
+{
+  "service_date": "2026-04-13",
+  "meal_type": "lunch",
+  "status": "open_for_choice",
+  "choice_deadline": "2026-04-12T10:30:00",
+  "production_date": "2026-04-12",
+  "service_notes": "Préparation la veille"
+}
+
+PUT /meal-slots/:id
+Description:
+- Met à jour le repas planifié
+
+=========================================================
+5. OPTIONS DE MENU
+=========================================================
+
+GET /meal-slots/:id/options
+Description:
+- Retourne choix 1 et choix 2
+
+POST /meal-slots/:id/options
+Description:
+- Crée une option de menu
+
+Body JSON exemple:
+{
+  "option_number": 1,
+  "main_recipe_id": "uuid-main",
+  "starter_recipe_id": "uuid-starter",
+  "dessert_recipe_id": "uuid-dessert",
+  "display_title": "Pâté chinois",
+  "display_description": "Bœuf, maïs et pommes de terre"
+}
+
+PUT /menu-options/:id
+Description:
+- Met à jour une option
+
+=========================================================
+6. CHOIX RÉSIDENTS
+=========================================================
+
+GET /meal-slots/:id/choices
+Description:
+- Retourne tous les choix d'un repas
+
+GET /meal-slots/:id/choices/summary
+Description:
+- Retourne le résumé:
+  - choix 1
+  - choix 2
+  - entrée oui/non
+  - dessert oui/non
+  - taux de réponse
+
+POST /meal-slots/:id/choices/:residentId
+Description:
+- Sauvegarde le choix d'un résident
+
+Body JSON exemple:
+{
+  "selected_option_number": 2,
+  "wants_starter": true,
+  "wants_dessert": false,
+  "response_status": "confirmed",
+  "response_source": "tablet"
+}
+
+PUT /meal-slots/:id/choices/:residentId/assist
+Description:
+- Le staff entre un choix assisté
+
+Body JSON exemple:
+{
+  "selected_option_number": 1,
+  "wants_starter": false,
+  "wants_dessert": true,
+  "response_status": "assisted",
+  "response_source": "staff",
+  "comment": "Choix fait avec aide"
+}
+
+POST /meal-slots/:id/choices/:residentId/auto
+Description:
+- Applique un choix automatique prédit
+
+Body JSON exemple:
+{
+  "selected_option_number": 1,
+  "wants_starter": true,
+  "wants_dessert": true,
+  "response_status": "auto_predicted",
+  "response_source": "auto",
+  "comment": "Aucune réponse avant l'heure limite"
+}
+
+=========================================================
+7. NON-RÉPONDANTS / SUIVIS
+=========================================================
+
+GET /meal-slots/:id/non-responders
+Description:
+- Liste les résidents sans réponse
+- Inclut:
+  - nom
+  - chambre
+  - téléphone
+  - contact autorisé
+  - mode de réponse habituel
+
+POST /meal-slots/:id/follow-ups
+Description:
+- Crée une action de suivi
+
+Body JSON exemple:
+{
+  "resident_id": "uuid-resident",
+  "reason": "no_response",
+  "action_type": "room_visit",
+  "assigned_to": "Préposé A"
+}
+
+PUT /follow-ups/:id/complete
+Description:
+- Termine le suivi avec le résultat
+
+Body JSON exemple:
+{
+  "performed_by": "Préposé A",
+  "outcome": "reached_confirmed",
+  "outcome_notes": "Le résident a choisi le menu 2",
+  "performed_at": "2026-04-12T09:45:00"
+}
+
+=========================================================
+8. PRÉDICTIONS
+=========================================================
+
+GET /meal-slots/:id/predictions
+Description:
+- Retourne les prédictions pour les non-répondants
+
+POST /meal-slots/:id/predictions/generate
+Description:
+- Génère les prédictions automatiques
+
+Réponse attendue:
+{
+  "meal_slot_id": "uuid",
+  "generated_count": 12,
+  "items": [
+    {
+      "resident_id": "uuid",
+      "predicted_option_number": 1,
+      "predicted_starter": true,
+      "predicted_dessert": false,
+      "confidence_score": 0.82,
+      "prediction_reason": "Choisit option 1 dans 78% des cas"
+    }
+  ]
+}
+
+=========================================================
+9. PRODUCTION CUISINE
+=========================================================
+
+POST /meal-slots/:id/production/generate
+Description:
+- Génère la production finale
+- Calcule:
+  - confirmés
+  - prédits
+  - marge
+  - total final
+  - textures
+
+Réponse attendue:
+{
+  "meal_slot_id": "uuid",
+  "response_rate": 0.81,
+  "margin_rate": 0.08,
+  "items": [
+    {
+      "item_type": "main",
+      "option_number": 1,
+      "texture_level": "regulier",
+      "confirmed_count": 40,
+      "predicted_count": 8,
+      "margin_count": 4,
+      "final_count": 52
+    }
+  ]
+}
+
+GET /meal-slots/:id/production
+Description:
+- Retourne le résumé de production final
+
+GET /meal-slots/:id/production/ingredients
+Description:
+- Retourne les ingrédients totaux à produire / sortir
+
+GET /meal-slots/:id/production/print
+Description:
+- Retourne une version imprimable cuisine
+
+=========================================================
+10. REPAS SERVIS
+=========================================================
+
+POST /meal-slots/:id/served-meals/:residentId
+Description:
+- Enregistre ce qui a été servi
+
+Body JSON exemple:
+{
+  "served_option_number": 1,
+  "served_starter": true,
+  "served_dessert": false,
+  "texture_level": "mou",
+  "consumed_level": "partial",
+  "refused": false,
+  "service_notes": "A mangé la moitié du plat"
+}
+
+GET /meal-slots/:id/served-meals
+Description:
+- Liste les repas servis pour ce repas
+
+=========================================================
+11. TABLEAU DE BORD
+=========================================================
+
+GET /dashboard/today
+Description:
+- Vue simple pour aujourd'hui:
+  - repas ouverts
+  - non-répondants
+  - production prête
+  - alertes
+
+GET /dashboard/tomorrow-production
+Description:
+- Vue cuisine pour demain
+
+=========================================================
+12. RÈGLES API IMPORTANTES
+=========================================================
+
+1. Toujours journaliser:
+- qui a fait l'action
+- quand
+- sur quel résident
+- sur quel repas
+
+2. Les numéros de téléphone ne doivent être visibles
+   qu'aux rôles autorisés.
+
+3. La cuisine devrait voir:
+- quantités
+- textures
+- recettes
+mais pas forcément tous les téléphones.
+
+4. Les réponses des résidents doivent rester modifiables
+   jusqu'à l'heure limite.
+
+5. Après verrouillage:
+- plus de modification libre
+- seulement override autorisé par staff

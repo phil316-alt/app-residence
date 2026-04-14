@@ -1,0 +1,30 @@
+RÈGLES MÉTIER V1
+
+1. Chaque repas a 2 choix principaux.
+2. Le résident peut choisir :
+   - choix 1 ou choix 2
+   - entrée oui/non
+   - dessert oui/non
+3. Si le résident ne répond pas :
+   - il apparaît dans la liste de suivi
+   - le staff peut appeler ou visiter
+   - si toujours pas de réponse, le système prédit
+4. La cuisine prépare la veille pour le lendemain.
+5. Le jour du service, le repas préparé est réchauffé.
+6. Le système doit tenir compte :
+   - textures
+   - allergies
+   - régimes
+   - préférences
+7. Le système garde l’historique :
+   - choix
+   - suivi
+   - production
+   - repas servis
+8. Production finale :
+   confirmés + prédits + marge
+9. Marge suggérée :
+   - 5% si beaucoup de réponses
+   - 8% si réponse moyenne
+   - 10-12% si peu de réponses
+10. Les non-répondants peuvent signaler un besoin de suivi humain.

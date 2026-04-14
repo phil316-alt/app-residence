@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Choix résidents{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h2>Choix résidents</h2>
+  <p>{{ meal_slot.service_date }} — {{ meal_slot.meal_type }}</p>
+</section>
+
+<section class="card">
+  <h3>Options du menu</h3>
+  <div class="card-grid">
+    {% for option in options %}
+      <div class="subcard">
+        <h4>Choix {{ option.option_number }}</h4>
+        <p><strong>{{ option.display_title }}</strong></p>
+        <p>{{ option.display_description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h3>Résidents</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Chambre</th>
+          <th>Nom</th>
+          <th>Choix</th>
+          <th>Entrée</th>
+          <th>Dessert</th>
+          <th>Statut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for resident in residents %}
+          <tr>
+            <td>{{ resident.room_number }}</td>
+            <td>{{ resident.first_name }} {{ resident.last_name }}</td>
+            <td>{{ resident.selected_option_number or "-" }}</td>
+            <td>
+              {% if resident.wants_starter is none %}-{% elif resident.wants_starter %}Oui{% else %}Non{% endif %}
+            </td>
+            <td>
+              {% if resident.wants_dessert is none %}-{% elif resident.wants_dessert %}Oui{% else %}Non{% endif %}
+            </td>
+            <td>{{ resident.response_status }}</td>
+            <td>
+              <a class="btn btn-small" href="{{ url_for('edit_choice', meal_slot_id=meal_slot.id, resident_id=resident.resident_id) }}">Modifier</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Non-répondants{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h2>Résidents sans réponse</h2>
+  <p>{{ meal_slot.service_date }} — {{ meal_slot.meal_type }}</p>
+</section>
+
+{% if people %}
+  <div class="card-grid">
+    {% for person in people %}
+      <section class="card">
+        <h3>{{ person.first_name }} {{ person.last_name }}</h3>
+        <p><strong>Chambre :</strong> {{ person.room_number }}</p>
+        <p><strong>Téléphone :</strong> {{ person.phone or "-" }}</p>
+        <p><strong>Contact autorisé :</strong>
+          {% if person.emergency_contact_allowed %}
+            {{ person.emergency_contact_name }} — {{ person.emergency_contact_phone }}
+          {% else %}
+            Non
+          {% endif %}
+        </p>
+        <p><strong>Mode habituel :</strong> {{ person.response_mode_default }}</p>
+        <p><strong>Texture :</strong> {{ person.texture_level }}</p>
+        <p><strong>Régime :</strong> {{ person.diet_type or "-" }}</p>
+
+        <div class="button-group">
+          {% if person.phone %}
+            <a class="btn btn-secondary" href="tel:{{ person.phone }}">Appeler</a>
+          {% endif %}
+          <a class="btn btn-secondary" href="{{ url_for('edit_choice', meal_slot_id=meal_slot.id, resident_id=person.resident_id) }}">Entrer un choix</a>
+          <form method="post" action="{{ url_for('auto_predict', meal_slot_id=meal_slot.id, resident_id=person.resident_id) }}">
+            <button class="btn" type="submit">Choix auto</button>
+          </form>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="card">
+    <p>Personne n'est en attente pour ce repas.</p>
+  </section>
+{% endif %}
+{% endblock %}

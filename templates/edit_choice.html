@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Modifier choix{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h2>Entrer le choix du résident</h2>
+  <p>{{ resident.first_name }} {{ resident.last_name }} — Chambre {{ resident.room_number }}</p>
+</section>
+
+<form method="post" class="card form-card">
+  <fieldset>
+    <legend>Choix principal</legend>
+    {% for option in options %}
+      <label class="radio-card">
+        <input type="radio" name="selected_option_number" value="{{ option.option_number }}"
+               {% if resident.selected_option_number == option.option_number %}checked{% endif %}>
+        <span>
+          <strong>Choix {{ option.option_number }} — {{ option.display_title }}</strong><br>
+          {{ option.display_description }}
+        </span>
+      </label>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Entrée</legend>
+    <label><input type="radio" name="wants_starter" value="yes" {% if resident.wants_starter %}checked{% endif %}> Oui</label>
+    <label><input type="radio" name="wants_starter" value="no" {% if resident.wants_starter is sameas false %}checked{% endif %}> Non</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dessert</legend>
+    <label><input type="radio" name="wants_dessert" value="yes" {% if resident.wants_dessert %}checked{% endif %}> Oui</label>
+    <label><input type="radio" name="wants_dessert" value="no" {% if resident.wants_dessert is sameas false %}checked{% endif %}> Non</label>
+  </fieldset>
+
+  <label for="comment"><strong>Commentaire</strong></label>
+  <textarea id="comment" name="comment" rows="3">{{ resident.comment or "" }}</textarea>
+
+  <div class="button-group">
+    <button class="btn" type="submit">Enregistrer le choix</button>
+    <a class="btn btn-secondary" href="{{ url_for('resident_choices', meal_slot_id=meal_slot_id) }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

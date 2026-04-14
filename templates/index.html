@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+  <h2>Bonjour</h2>
+  <p>Choisis une action simple.</p>
+</section>
+
+{% if dashboard %}
+  <div class="card-grid">
+    {% for row in dashboard %}
+      <section class="card">
+        <h3>{{ row.service_date }} — {{ row.meal_type }}</h3>
+        <p><strong>Statut :</strong> {{ row.status }}</p>
+        <p><strong>Résidents :</strong> {{ row.total_residents }}</p>
+        <p><strong>En attente :</strong> {{ row.total_pending }}</p>
+        <p><strong>Confirmés / assistés :</strong> {{ row.total_confirmed_assisted }}</p>
+        <p><strong>Auto :</strong> {{ row.total_auto_predicted }}</p>
+
+        <div class="button-group">
+          <a class="btn" href="{{ url_for('resident_choices', meal_slot_id=row.meal_slot_id) }}">Voir les choix</a>
+          <a class="btn btn-secondary" href="{{ url_for('non_responders', meal_slot_id=row.meal_slot_id) }}">Voir les non-répondants</a>
+          <a class="btn btn-secondary" href="{{ url_for('production', meal_slot_id=row.meal_slot_id) }}">Voir la production</a>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="card">
+    <p>Aucun repas trouvé pour aujourd'hui ou demain.</p>
+  </section>
+{% endif %}
+{% endblock %}
